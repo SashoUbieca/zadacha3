@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platzi Fake Store</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(120deg, #e0f7fa, #f1f8ff);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d47a1;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            max-width: 600px;
+        }
+
+        .form textarea {
+            grid-column: span 2;
+        }
+
+        input, textarea {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #1976d2;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .danger {
+            background: #d32f2f;
+        }
+
+        .danger:hover {
+            background: #b71c1c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        table thead {
+            background: #1976d2;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        img {
+            width: 60px;
+            border-radius: 6px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Platzi Fake Store – Продукти</h1>
+
+    <h3>➕ Добавяне / обновяване на продукт</h3>
+    <div class="form">
+    <input type="number" id="productId" placeholder="ID на продукт">
+    <input type="text" id="title" placeholder="Заглавие">
+    <input type="number" id="price" placeholder="Цена">
+    <textarea id="description" placeholder="Описание"></textarea>
+</div>
+
+
+    <button onclick="getProducts()">🔄 Зареди всички продукти</button>
+    <button onclick="createProduct()">➕ Добави продукт</button>
+    <button onclick="updateProduct()">✏️ Обнови продукт (ID: 1)</button>
+    <button class="danger" onclick="deleteProduct()">🗑 Изтрий продукт (ID: 1)</button>
+    <button onclick="getProductById()">🔍 Търси продукт по ID</button>
+
+
+    <div id="message"></div>
+
+    <h3>📋 Списък с всички продукти</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Снимка</th>
+                <th>Заглавие</th>
+                <th>Цена</th>
+                <th>Категория</th>
+            </tr>
+        </thead>
+        <tbody id="productsTable"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
